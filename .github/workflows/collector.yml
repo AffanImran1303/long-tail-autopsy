@@ -1,0 +1,32 @@
+name: Snapshot Collector
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # Off-peak minute, avoids top-of-hour peak delays
+  workflow_dispatch:        # Keep manual trigger for verification
+
+permissions:
+  contents: write           # Explicitly grant write permission, otherwise git push will be rejected
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run collector
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+        run: python -m collector.run
+      - name: Commit database changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'actions@github.com'
+          git add autopsy.db
+          git commit -m "Automated snapshot: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" || exit 0
+          git push

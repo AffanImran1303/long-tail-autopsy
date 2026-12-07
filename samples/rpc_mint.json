@@ -1,0 +1,53 @@
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "context": {
+            "apiVersion": "4.5.0-rc.1",
+            "slot": 478438744
+        },
+        "value": [
+            {
+                "data": {
+                    "parsed": {
+                        "info": {
+                            "decimals": 6,
+                            "extensions": [
+                                {
+                                    "extension": "metadataPointer",
+                                    "state": {
+                                        "authority": null,
+                                        "metadataAddress": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ"
+                                    }
+                                },
+                                {
+                                    "extension": "tokenMetadata",
+                                    "state": {
+                                        "additionalMetadata": [],
+                                        "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+                                        "name": "Quantum Inu",
+                                        "symbol": "QI",
+                                        "updateAuthority": null,
+                                        "uri": "https://copper-eldest-cricket-367.mypinata.cloud/ipfs/QmXLCdTKTYautJHEaZE7PgX8JanMuJia9159UCXp5J8DSZ"
+                                    }
+                                }
+                            ],
+                            "freezeAuthority": null,
+                            "isInitialized": true,
+                            "mintAuthority": null,
+                            "supply": "952605736436438"
+                        },
+                        "type": "mint"
+                    },
+                    "program": "spl-token-2022",
+                    "space": 431
+                },
+                "executable": false,
+                "lamports": 508758808,
+                "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+                "rentEpoch": 18446744073709551615,
+                "space": 431
+            }
+        ]
+    },
+    "id": 1
+}
