@@ -27,6 +27,6 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'actions@github.com'
-          git add autopsy.db
+          git add -f autopsy.db
           git commit -m "Automated snapshot: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" || exit 0
           git push
