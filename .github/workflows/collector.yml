@@ -28,5 +28,10 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'actions@github.com'
           git add -f autopsy.db
-          git commit -m "Automated snapshot: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" || exit 0
-          git push
+          # Only commit if the file is larger than 0 bytes
+          if [ -s autopsy.db ]; then
+            git commit -m "Automated snapshot: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" || exit 0
+            git push
+          else
+            echo "Database is empty (0 bytes). Skipping commit to prevent data loss."
+          fi
